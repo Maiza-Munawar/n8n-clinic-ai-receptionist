@@ -1,0 +1,151 @@
+{
+  "name": "appointment reminder",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 17
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -48,
+        -48
+      ],
+      "id": "b6177650-d7be-408a-afe2-8e8be51364d1",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18DgyP80GwCvaN8hiGM5swPLN_nCpmxL18YfxtUbOVsk",
+          "mode": "list",
+          "cachedResultName": "Clinic Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18DgyP80GwCvaN8hiGM5swPLN_nCpmxL18YfxtUbOVsk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18DgyP80GwCvaN8hiGM5swPLN_nCpmxL18YfxtUbOVsk/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Appointment_Date",
+              "lookupValue": "={{ $now.setZone('Asia/Karachi').plus({days: 1}).toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        -48
+      ],
+      "id": "976cf7dc-754b-44ac-a772-bdab149eb2cd",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "a3NCP0v3EQwD7498",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "maizamunawar7@gmail.com",
+        "subject": "=Appointment Reminder: Tomorrow at {{ $json.Appointment_Time }} - Al-Shifa Clinic\n",
+        "emailType": "text",
+        "message": "=Assalam-o-Alaikum {{ $json.Patient_Name }},  This is a reminder from Al-Shifa Multi-Specialty Clinic for your appointment tomorrow:  - Doctor: {{ $json.Doctor_name }} - Date: {{ $json.Appointment_Date }} - Time: {{ $json.Appointment_Time }} - Service: {{ $json.Service }}  Please arrive 10 minutes early. Reply to this message if you need to reschedule.  Thank you!",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        352,
+        -48
+      ],
+      "id": "df6ae5cb-8136-4178-9dda-dc19571fe4eb",
+      "name": "Send a message",
+      "webhookId": "cc2a58a5-ee5a-4b3e-87fa-7121805bb589",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4L9uBfN2OwIry2Gs",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        80
+      ],
+      "id": "8642e6db-e105-4320-aa38-5d363d1e2667",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9c1f38f3-dac0-4da7-a4e3-e82fb89c9099",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "40f5107ce1afb4ae0ea8cd48a7fe2068cab58174a0a900cb7da9405b25c02b16"
+  },
+  "nodeGroups": [],
+  "id": "Koq7MUWrOdzSWoMD",
+  "tags": []
+}
